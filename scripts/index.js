@@ -25,6 +25,50 @@ const initialCards = [
   },
 ];
 
+const editButton = document.querySelector(".profile__edit-button");
+const editModal = document.querySelector("#edit-popup");
+const closeButtonEdit = editModal.querySelector(".popup__close");
+const titleProfile = document.querySelector(".profile__title");
+const descriptionProfile = document.querySelector(".profile__description");
+const nameInput = editModal.querySelector(".popup__input_type_name");
+const descriptionInput = editModal.querySelector(
+  ".popup__input_type_description",
+);
+const formEdit = editModal.querySelector("#edit-profile-form");
+
+function openModal(modal) {
+  modal.classList.add("popup_is-opened");
+}
+
+function closeModal(modal) {
+  modal.classList.remove("popup_is-opened");
+}
+
+function fillProfileForm() {
+  nameInput.value = titleProfile.textContent;
+  descriptionInput.value = descriptionProfile.textContent;
+}
+
+function handleOpenEditModal() {
+  fillProfileForm();
+  openModal(editModal);
+}
+
+function handleProfileFormSubmit(evt) {
+  evt.preventDefault();
+
+  titleProfile.textContent = nameInput.value;
+  descriptionProfile.textContent = descriptionInput.value;
+
+  closeModal(editModal);
+}
+
+editButton.addEventListener("click", () => handleOpenEditModal());
+
+closeButtonEdit.addEventListener("click", () => closeModal(editModal));
+
+formEdit.addEventListener("submit", handleProfileFormSubmit);
+
 initialCards.forEach(function (card) {
   console.log(card.name);
 });
