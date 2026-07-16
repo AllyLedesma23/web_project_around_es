@@ -49,8 +49,6 @@ const cardTemplate = document
   .content.querySelector(".card");
 
 const cardsContainer = document.querySelector(".cards__list");
-const cardImage = cardsContainer.querySelector(".card__image");
-const cardTitle = cardsContainer.querySelector(".card__title");
 
 function openModal(modal) {
   modal.classList.add("popup_is-opened");
@@ -133,7 +131,7 @@ function getCardElement(
   });
 
   cardImage.addEventListener("click", () => {
-    imageModal.classList.add("popup_is-opened");
+    openModal(imageModal);
     const modalImage = imageModal.querySelector(".popup__image");
     const modalCaption = imageModal.querySelector(".popup__caption");
 
