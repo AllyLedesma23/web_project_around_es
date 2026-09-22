@@ -52,10 +52,13 @@ const cardsContainer = document.querySelector(".cards__list");
 
 function openModal(modal) {
   modal.classList.add("popup_is-opened");
+  document.addEventListener("keydown", handleEscClose);
 }
 
 function closeModal(modal) {
   modal.classList.remove("popup_is-opened");
+  resetValidation(validationConfig);
+  document.removeEventListener("keydown", handleEscClose);
 }
 
 function fillProfileForm() {
@@ -91,8 +94,26 @@ function handleCardFormSubmit(evt) {
   closeModal(addModal);
 }
 
+function handleEscClose(evt) {
+  if (evt.key === "Escape") {
+    const openedModal = document.querySelector(".popup_is-opened");
+    if (openedModal) {
+      closeModal(openedModal);
+    }
+  }
+}
+
 editButton.addEventListener("click", () => handleOpenEditModal());
 addButton.addEventListener("click", () => handleOpenAddModal());
+
+document.addEventListener("click", (event) => {
+  if (
+    event.target.classList.contains("popup_is-opened") &&
+    !event.target.closest(".popup__content")
+  ) {
+    closeModal(event.target);
+  }
+});
 
 closeButtonEdit.addEventListener("click", () => closeModal(editModal));
 closeButtonAdd.addEventListener("click", () => closeModal(addModal));
@@ -106,10 +127,7 @@ initialCards.forEach(function (card) {
   renderCard(card.name, card.link, cardsContainer);
 });
 
-function getCardElement(
-  name = "Sin título",
-  link = "./images/placeholder.jpg",
-) {
+function getCardElement(name, link) {
   const cardElement = cardTemplate.cloneNode(true);
 
   const cardTitle = cardElement.querySelector(".card__title");
@@ -125,7 +143,6 @@ function getCardElement(
     evt.target.classList.toggle("card__like-button_is-active");
   });
 
-  // Event listener al botón de eliminar tarjeta
   cardDeleteButton.addEventListener("click", (evt) => {
     evt.target.closest(".card").remove();
   });
