@@ -44,7 +44,6 @@ const addModal = document.querySelector("#new-card-popup");
 const imageModal = document.querySelector("#image-popup");
 const imageModalPic = imageModal.querySelector(".popup__image");
 const imageModalCaption = imageModal.querySelector(".popup__caption");
-const imageModalCloseButton = imageModal.querySelector(".popup__close");
 const closeButtonEdit = editModal.querySelector(".popup__close");
 const closeButtonAdd = addModal.querySelector(".popup__close");
 const closeButtonImage = imageModal.querySelector(".popup__close");
